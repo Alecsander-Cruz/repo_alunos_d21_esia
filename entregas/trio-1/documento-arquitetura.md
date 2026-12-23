@@ -40,10 +40,12 @@ O que o modelo impõe ao resto do sistema neste caso: saída a validar. A respos
 
 | Pergunta | Resposta |
 |---|---|
-| Degrau escolhido |  |
-| Por que o degrau abaixo não resolve |  |
-| O que o degrau acima acrescentaria de custo, latência e falha |  |
-| Critério decisivo (variabilidade, verificabilidade, custo do erro, conhecimento externo, volume, latência) |  |
+| Degrau escolhido | 1: uma chamada ao modelo, com as regras do caso fixas no prompt |
+| Por que o degrau abaixo não resolve | A manifestação é texto livre. Em "o posto está sem insulina há duas semanas", uma regra no código teria de prever cada forma de escrever para acertar tipo, secretaria e urgência. |
+| O que o degrau acima acrescentaria de custo, latência e falha | Degrau 2 (juntar cadastro e histórico do cidadão): mais tokens e custo por chamada, uma consulta a mais antes do modelo e novas falhas (consulta fora do ar ou dado errado ou desatualizado no prompt), além de mais dado pessoal enviado ao modelo. |
+| Critério decisivo (variabilidade, verificabilidade, custo do erro, conhecimento externo, volume, latência) | Variabilidade da entrada: texto livre, escrito de muitas formas. |
+
+Parte do caso que sai com regra, sem modelo: mensagens claramente sem manifestação (vazias, só emojis ou só uma saudação) recebem tipo `invalida` por regra, sem chamada ao modelo. Textos longos sem sentido ou vagos continuam indo para o modelo. Também são regra a validação da resposta, a conferência das palavras de risco e a abertura do protocolo.
 
 ## 3. Modelo e provedor (aula 3)
 
