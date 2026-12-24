@@ -1,0 +1,3 @@
+{"id": "FC01", "provedor": "groq", "modelo": "openai/gpt-oss-20b", "texto": "{\"departamento\":\"oficina\",\"impacto\":3,\"urgencia\":3}", "tokens_entrada": 328, "tokens_saida": 180, "latencia_s": 0.6364267999306321, "quando": "2026-12-23T23:10:37"}
+{"id": "FC02", "provedor": "groq", "modelo": "openai/gpt-oss-20b", "texto": "{\"departamento\":\"laboratorio\",\"impacto\":2,\"urgencia\":2}", "tokens_entrada": 337, "tokens_saida": 154, "latencia_s": 0.49142539990134537, "quando": "2026-12-23T23:10:40"}
+{"id": "FC03", "provedor": "groq", "modelo": "openai/gpt-oss-20b", "texto": "{\"departamento\":\"oficina\",\"impacto\":1,\"urgencia\":1}", "tokens_entrada": 324, "tokens_saida": 171, "latencia_s": 1.2932002001907676, "quando": "2026-12-23T23:10:44"}

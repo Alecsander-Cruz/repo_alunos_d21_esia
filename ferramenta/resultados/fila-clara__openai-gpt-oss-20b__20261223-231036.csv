@@ -1,0 +1,4 @@
+﻿id,repeticao,dificuldade,falha_chamada,formato_ok,acerto,campos_errados,problemas,latencia_s,tokens_entrada,tokens_saida,custo_usd,resposta
+FC01,1,facil,,True,True,,,0.636,328,180,0.00007860,"{""departamento"":""oficina"",""impacto"":3,""urgencia"":3}"
+FC02,1,dificil,,True,True,,,0.491,337,154,0.00007147,"{""departamento"":""laboratorio"",""impacto"":2,""urgencia"":2}"
+FC03,1,facil,,True,True,,,1.293,324,171,0.00007560,"{""departamento"":""oficina"",""impacto"":1,""urgencia"":1}"
