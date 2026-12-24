@@ -1,6 +1,6 @@
 # Documento de arquitetura · Ouvidoria de Vila Serena · trio 1
 
-Integrantes: Alecsander D. Cruz (trio simulado) · Versão: aula 2 · Data: 23/12/2026
+Integrantes: Alecsander D. Cruz (trio simulado) · Versão: aula 3 · Data: 23/12/2026
 
 ## 1. Componentes (aula 1)
 
@@ -49,19 +49,29 @@ Parte do caso que sai com regra, sem modelo: mensagens claramente sem manifesta�
 
 ## 3. Modelo e provedor (aula 3)
 
-Critério de aceite, escrito em [data], antes da medição: [critério]
+Critério de aceite, escrito em 23/12/2026 às 20:23, antes da medição: (1) acertar os três campos (tipo, secretaria e urgente) em pelo menos 12 das 15 entradas; (2) nenhum caso urgente classificado como não urgente; (3) latência máxima de 10 segundos por chamada. O modelo só passa se cumprir os três.
 
-| Medida | Modelo A: [nome] | Modelo B: [nome] |
+| Medida | Modelo A: openai/gpt-oss-20b | Modelo B: openai/gpt-oss-120b |
 |---|---|---|
-| Acerto |  |  |
-| Acerto nas difíceis |  |  |
-| Formato válido |  |  |
-| Latência mediana (s) |  |  |
-| Custo de 1.000 chamadas (USD) |  |  |
-| Privacidade: para onde vai o dado |  |  |
-| Dependência de fornecedor |  |  |
+| Acerto | 10/15 (67%) | 15/15 (100%) |
+| Acerto nas difíceis | 2/6 (33%) | 6/6 (100%) |
+| Formato válido | 14/15 (93%) | 15/15 (100%) |
+| Latência mediana (s) | 0,59 (máxima 0,80) | 0,62 (máxima 0,74) |
+| Custo de 1.000 chamadas (USD) | 0,0930 | 0,1729 |
+| Privacidade: para onde vai o dado | Servidores da Groq (provedor externo) | Servidores da Groq (provedor externo) |
+| Dependência de fornecedor | Groq: indisponibilidade, preço ou retirada do modelo | Groq: indisponibilidade, preço ou retirada do modelo |
 
-Decisão: [modelo e motivo] · Arquivos de origem: [nomes] · Condição que reabre a decisão: [condição]
+Resultado no critério: o gpt-oss-20b não passa (10/15, abaixo de 12; um urgente classificado como não urgente, na OV15; latência dentro do limite). O gpt-oss-120b passa nos três itens (15/15; nenhum urgente perdido; máxima de 0,74 s).
+
+Decisão: openai/gpt-oss-120b, porque acerta bem mais e o custo é viável: aproximadamente US$ 2 por mês (estimativa de US$ 1,56 para 9.000 manifestações, com uma chamada cada; no 20b seriam US$ 0,84). O trabalho manual para corrigir erros tende a custar mais que essa diferença. Amostra de 15 entradas, uma repetição.
+
+Arquivos de origem: `aula-3/resultados/caso-1-ouvidoria__openai-gpt-oss-20b__20261223-202911` e `aula-3/resultados/caso-1-ouvidoria__openai-gpt-oss-120b__20261223-203051` (`.md`, `.csv`, `.jsonl`), prompt versão d0636948.
+
+Privacidade: o uso com dados reais exige antes o parecer do encarregado de dados sobre o provedor externo. Os dados pessoais devem ser anonimizados antes do envio sempre que a classificação não depender deles. A alternativa é rodar o modelo em servidor próprio ou alugado com GPU, que reduz a exposição do dado e aumenta o custo; precisa de análise de custo e de nova medição.
+
+Dependência de fornecedor: se o serviço cair, a classificação passa a ser manual. Se o preço subir ou o modelo for retirado, a ouvidoria decide entre pagar o acréscimo ou trocar de modelo, medindo o novo com o mesmo critério antes. Trocar para o gpt-oss-20b não resolve: ele não passou no critério e está no mesmo provedor.
+
+Condições que reabrem a decisão (qualquer uma): (1) erros frequentes em casos reais, ou seja, mais de 20% de classificações corrigidas pela equipe no mês, ou um único urgente classificado como não urgente; (2) preço subir a ponto de o custo mensal passar de US$ 5; (3) serviço fora do ar por mais de 1 hora somada no mês, ou a Groq anunciar a retirada do modelo.
 
 ## 4. Custo e latência (aula 4)
 
