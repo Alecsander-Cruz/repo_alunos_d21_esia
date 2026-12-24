@@ -1,0 +1,24 @@
+{
+  "intencao": {
+    "valores": [
+      "agendar",
+      "remarcar",
+      "cancelar",
+      "duvida",
+      "outro"
+    ]
+  },
+  "especie": {
+    "valores": [
+      "cachorro",
+      "gato",
+      "outro"
+    ]
+  },
+  "urgente": {
+    "valores": [
+      true,
+      false
+    ]
+  }
+}

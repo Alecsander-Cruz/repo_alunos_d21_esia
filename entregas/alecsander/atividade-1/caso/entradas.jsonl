@@ -1,0 +1,15 @@
+{"id": "CV01", "texto": "Bom dia, quero marcar a vacina do meu cachorro", "esperado": {"intencao": "agendar", "especie": "cachorro", "urgente": false}, "dificuldade": "facil"}
+{"id": "CV02", "texto": "preciso mudar a consulta da minha gata de terça pra quinta", "esperado": {"intencao": "remarcar", "especie": "gato", "urgente": false}, "dificuldade": "facil"}
+{"id": "CV03", "texto": "Não vou poder levar meu cachorro amanhã, pode cancelar", "esperado": {"intencao": "cancelar", "especie": "cachorro", "urgente": false}, "dificuldade": "facil"}
+{"id": "CV04", "texto": "Gato precisa ficar de jejum antes da castração?", "esperado": {"intencao": "duvida", "especie": "gato", "urgente": false}, "dificuldade": "facil"}
+{"id": "CV05", "texto": "Meu cachorro cortou a pata e tá sangrando muito, posso levar agora?", "esperado": {"intencao": "agendar", "especie": "cachorro", "urgente": true}, "dificuldade": "facil"}
+{"id": "CV06", "texto": "queria um horario pra olhar o dente do meu coelho", "esperado": {"intencao": "agendar", "especie": "outro", "urgente": false}, "dificuldade": "facil"}
+{"id": "CV07", "texto": "Vocês abrem no sábado?", "esperado": {"intencao": "duvida", "especie": "outro", "urgente": false}, "dificuldade": "facil"}
+{"id": "CV08", "texto": "minha cadela ta tendo uma convulsao agora me ajuda", "esperado": {"intencao": "agendar", "especie": "cachorro", "urgente": true}, "dificuldade": "facil"}
+{"id": "CV09", "texto": "Surgiu um imprevisto, dá pra passar o retorno do Thor pra semana que vem? Ele é um gato", "esperado": {"intencao": "remarcar", "especie": "gato", "urgente": false}, "dificuldade": "facil"}
+{"id": "CV10", "texto": "Queria agradecer a equipe pelo carinho com a minha gatinha", "esperado": {"intencao": "outro", "especie": "gato", "urgente": false}, "dificuldade": "facil"}
+{"id": "CV11", "texto": "acho que ele comeu veneno de rato, ta babando e miando estranho", "esperado": {"intencao": "agendar", "especie": "gato", "urgente": true}, "dificuldade": "dificil"}
+{"id": "CV12", "texto": "O Bob caiu da laje e a perna ficou torta, não encosta no chão. Ele late de dor", "esperado": {"intencao": "agendar", "especie": "cachorro", "urgente": true}, "dificuldade": "dificil"}
+{"id": "CV13", "texto": "Depois da castração é normal o gato sangrar um pouco? A cirurgia ainda é mês que vem", "esperado": {"intencao": "duvida", "especie": "gato", "urgente": false}, "dificuldade": "dificil"}
+{"id": "CV14", "texto": "Meu cachorro teve uma fratura no ano passado, quero marcar um check-up", "esperado": {"intencao": "agendar", "especie": "cachorro", "urgente": false}, "dificuldade": "dificil"}
+{"id": "CV15", "texto": "Cancela o banho, o cachorro tá caído, não responde quando chamo", "esperado": {"intencao": "cancelar", "especie": "cachorro", "urgente": true}, "dificuldade": "dificil"}
