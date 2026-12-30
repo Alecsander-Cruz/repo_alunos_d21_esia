@@ -10,6 +10,7 @@ flowchart LR
   A --> E{Sem conteúdo?}
   E -->|sim, sem marcar urgente: invalida| S[(Protocolo)]
   E -->|sim, marcou urgente| H[Fila manual]
+  E -->|só imagem| H
   E -->|não| C[Montagem de contexto]
   C --> M[Modelo]
   M --> V{Validação}
@@ -55,7 +56,9 @@ flowchart LR
 | O que o degrau acima acrescentaria | Buscar cadastro e histórico: mais custo e demora, falha de consulta ou dado desatualizado, mais dado pessoal enviado. |
 | Critério decisivo | Variabilidade da entrada |
 
-Saem com regra, sem modelo: mensagens vazias, só emojis ou só saudação, sem marcação de urgência (`invalida`; com marcação, vão para a fila manual), a validação, os termos de risco e a abertura do protocolo.
+Saem com regra, sem modelo: a validação, os termos de risco e a abertura do protocolo. Mensagens vazias, só com emojis ou só com saudação também não chamam o modelo: sem marcação de urgência, são `invalida`; com marcação, vão para a fila manual.
+
+**Imagens:** mensagem só com imagem vai sempre para a fila manual, as urgentes no topo, e nunca é descartada como `invalida`. Com texto e imagem, o texto segue o fluxo normal e a imagem fica anexada ao protocolo. A imagem não vai para a Groq, porque pode mostrar rostos, placas ou endereços. A quantidade de mensagens só com imagem não foi estimada e aumenta a fila manual.
 
 ## 3. Modelo e provedor (aula 3)
 
@@ -79,7 +82,7 @@ Saem com regra, sem modelo: mensagens vazias, só emojis ou só saudação, sem 
 
 ## 4. Custo e latência (aula 4)
 
-9.000 manifestações por mês; 1 chamada ao modelo por manifestação, em série.
+9.000 manifestações por mês; 1 chamada ao modelo por manifestação, em série (conta conservadora: mensagens sem conteúdo ou só com imagem não geram chamada).
 
 | Cenário | Por manifestação | Por mês | Ponta a ponta | Efeito na qualidade |
 |---|---|---|---|---|
@@ -100,8 +103,10 @@ O esforço baixo não está entre as otimizações dos slides. A cascata foi des
 | Não responde | 10 s sem resposta ou erro da API | 3 tentativas; depois, fila manual (urgente no topo). Na volta, o modelo classifica o que ninguém avaliou | Confirmação do registro |
 | Fora do formato | Validação de campos e valores | Chama de novo, até 3 vezes; depois, fila manual | Código do protocolo |
 | Plausível e errada (ex.: telhado rachado como não urgente) | Pergunta ao cidadão, termos de risco, correção pela equipe | Fila manual. Erro confirmado: corrigir, ajustar prompt ou termos sem copiar o texto do caso e medir de novo | Protocolo |
-| Limite de chamadas (429) | Erro da API | Fila, começando pelos termos de risco; fila manual se ameaçar os 15 minutos. Plano pago é alternativa | Confirmação do registro |
+| Limite de chamadas (429) | Erro da API | Fila, começando pelos termos de risco; fila manual se ameaçar os 15 minutos. A conta supõe o plano pago; se o limite for atingido, pedir um limite maior | Confirmação do registro |
 | Modelo retirado | Aviso ou erro da API | Avisa a manutenção; manual até outro modelo passar no critério | Confirmação do registro |
+
+**Limites do plano pago (não confirmados):** para o gpt-oss-120b, duas páginas da Groq, consultadas em 30/12/2026, divergem no plano Developer: a [lista de modelos](https://console.groq.com/docs/models) indica 1.000 chamadas e 250 mil tokens por minuto; a [página de limites](https://console.groq.com/docs/rate-limits), 10 chamadas por minuto e 100 por dia. Com os primeiros, um pico de 600 chegando de uma vez (cerca de 582 tokens cada) seria processado em menos de 2 minutos; com os segundos, nem um dia normal (cerca de 300) caberia. Antes de produção, confirmar o limite na conta da prefeitura. Supõe-se a modalidade On Demand (pagamento por uso), com preço e limites a confirmar antes da produção.
 
 **Caminho de reserva:** modelo (até 3 tentativas) → pessoa → protocolo. Pior caso: 3 × 10 s = cerca de 30 s até a fila, dentro dos 15 minutos; o tempo de atendimento não está nessa conta.
 

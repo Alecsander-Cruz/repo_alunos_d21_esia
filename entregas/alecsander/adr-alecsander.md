@@ -4,7 +4,7 @@ Autor: Alecsander D. Cruz · Trio: 1 (simulado) · Data: 29/12/2026 · Status: p
 
 ## Contexto
 
-A ouvidoria leva em média 4 dias para encaminhar uma manifestação, e as urgentes esperam na mesma fila das demais. Um modelo classifica cada uma em tipo, secretaria e urgência, muito mais rápido que a leitura manual. O pior erro é marcar um urgente como não urgente, o que pode estourar o prazo de 15 minutos. O volume é de 9.000 por mês, com pico de 600 num dia. Há dados de saúde, sensíveis pela LGPD: eles vão ao provedor externo sem nome, CPF e endereço, e só após o parecer do encarregado de dados.
+A ouvidoria leva em média 4 dias para encaminhar uma manifestação, e as urgentes esperam na mesma fila das demais. Um modelo classifica cada uma em tipo, secretaria e urgência, muito mais rápido que a leitura manual. O pior erro é marcar um urgente como não urgente, o que pode estourar o prazo de 15 minutos. O volume é de 9.000 por mês, com pico de 600 num dia. Há dados de saúde, sensíveis pela LGPD: eles vão ao provedor externo sem nome, CPF e endereço. O uso de dados reais depende de um parecer único do encarregado de dados, emitido antes de o sistema entrar em operação.
 
 ## Decisão
 
