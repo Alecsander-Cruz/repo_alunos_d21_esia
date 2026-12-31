@@ -8,7 +8,7 @@ A ouvidoria leva em média 4 dias para encaminhar uma manifestação, e as urgen
 
 ## Decisão
 
-Usar o `openai/gpt-oss-120b` na Groq, com esforço de raciocínio baixo. Ele passou no critério de aceite (15/15 na medição de escolha, contra 10/15 do gpt-oss-20b) e, com esforço baixo, acertou 30/30 em 2 repetições das mesmas 15 entradas, sem perder urgente.
+Usar o `openai/gpt-oss-120b` na Groq, na modalidade On Demand (pagamento por uso, com preço e limites a confirmar antes da produção), com esforço de raciocínio baixo. Ele passou no critério de aceite (15/15 na medição de escolha, contra 10/15 do gpt-oss-20b) e, com esforço baixo, acertou 30/30 em 2 repetições das mesmas 15 entradas, sem perder urgente.
 
 ## Alternativas consideradas
 
